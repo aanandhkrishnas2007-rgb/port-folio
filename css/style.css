@@ -1,0 +1,733 @@
+/* ==========================================================================
+   ANANDH KRISHNA S - AI DEVELOPER QUEST (GAME & AI PORTFOLIO)
+   Design System: Sci-Fi Cyberpunk HUD, Neon Cyan & Purple, Glassmorphism
+   ========================================================================== */
+
+:root {
+  --bg-primary: #05070c;
+  --bg-secondary: #0b0f19;
+  --bg-card: rgba(13, 19, 33, 0.75);
+  --bg-card-hover: rgba(20, 30, 52, 0.9);
+  --bg-glass: rgba(0, 229, 255, 0.03);
+  
+  --border-color: rgba(0, 229, 255, 0.15);
+  --border-glow: #00e5ff;
+  
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  
+  --neon-cyan: #00e5ff;
+  --neon-purple: #b026ff;
+  --neon-green: #00ff66;
+  --neon-gold: #ffb703;
+  --neon-pink: #ff0055;
+  
+  --gradient-main: linear-gradient(135deg, #00e5ff 0%, #b026ff 100%);
+  --glow-cyan: 0 0 20px rgba(0, 229, 255, 0.4);
+  --glow-purple: 0 0 20px rgba(176, 38, 255, 0.4);
+  
+  --font-hud: 'Orbitron', 'Outfit', sans-serif;
+  --font-body: 'Fira Code', 'Inter', monospace;
+  
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+  background-image: 
+    radial-gradient(circle at 15% 20%, rgba(0, 229, 255, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(176, 38, 255, 0.05) 0%, transparent 40%);
+}
+
+/* Scanline Effect Overlay */
+body::before {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+  z-index: 999;
+  background-size: 100% 3px, 3px 100%;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+a { color: inherit; text-decoration: none; transition: var(--transition); }
+ul { list-style: none; }
+img { max-width: 100%; height: auto; display: block; }
+
+h1, h2, h3, h4, .hud-text {
+  font-family: var(--font-hud);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.gradient-text {
+  background: var(--gradient-main);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.neon-border {
+  border: 1px solid var(--border-color);
+  box-shadow: inset 0 0 15px rgba(0, 229, 255, 0.05), var(--glow-cyan);
+}
+
+.container {
+  width: 92%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* ==========================================================================
+   LANDING / BOOTUP SCREEN
+   ========================================================================== */
+#boot-screen {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100vh;
+  background: #020307;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+#boot-screen.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.boot-logo {
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: var(--neon-cyan);
+  text-shadow: 0 0 25px var(--neon-cyan);
+  margin-bottom: 0.5rem;
+}
+
+.boot-tagline {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  letter-spacing: 3px;
+  margin-bottom: 3rem;
+}
+
+.init-btn {
+  padding: 1.2rem 3rem;
+  font-family: var(--font-hud);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--neon-cyan);
+  background: rgba(0, 229, 255, 0.08);
+  border: 2px solid var(--neon-cyan);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  box-shadow: 0 0 30px rgba(0, 229, 255, 0.3);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.init-btn:hover {
+  background: var(--neon-cyan);
+  color: #000;
+  box-shadow: 0 0 50px var(--neon-cyan);
+  transform: scale(1.05);
+}
+
+.boot-terminal-log {
+  margin-top: 2rem;
+  font-size: 0.9rem;
+  color: var(--neon-green);
+  min-height: 80px;
+  text-align: left;
+  max-width: 500px;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(0, 255, 102, 0.3);
+  padding: 1rem;
+  border-radius: var(--radius-sm);
+}
+
+/* ==========================================================================
+   TOP PLAYER HUD & HEADER
+   ========================================================================== */
+.hud-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(5, 7, 12, 0.9);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0.75rem 0;
+}
+
+.hud-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.player-info {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.player-name-tag {
+  font-family: var(--font-hud);
+  font-weight: 800;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.status-dot {
+  width: 10px; height: 10px;
+  background: var(--neon-green);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--neon-green);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.xp-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.xp-bar-bg {
+  width: 140px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  border: 1px solid rgba(0, 229, 255, 0.3);
+}
+
+.xp-bar-fill {
+  width: 70%;
+  height: 100%;
+  background: var(--gradient-main);
+  box-shadow: 0 0 10px var(--neon-cyan);
+}
+
+.hud-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.sound-toggle-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 0.4rem 1rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-hud);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.sound-toggle-btn:hover {
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
+}
+
+/* Navigation Tabs Bar */
+.game-nav-tabs {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-top: 0.75rem;
+  scrollbar-width: none;
+}
+
+.game-tab-btn {
+  padding: 0.5rem 1.2rem;
+  background: rgba(13, 19, 33, 0.6);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-hud);
+  font-size: 0.85rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.game-tab-btn:hover, .game-tab-btn.active {
+  background: rgba(0, 229, 255, 0.15);
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
+}
+
+/* ==========================================================================
+   MAIN GAME SECTIONS & PANELS
+   ========================================================================== */
+section {
+  padding: 4rem 0;
+}
+
+.panel-header {
+  margin-bottom: 3rem;
+  text-align: center;
+}
+
+.panel-tag {
+  font-size: 0.8rem;
+  color: var(--neon-purple);
+  letter-spacing: 2px;
+  margin-bottom: 0.25rem;
+}
+
+.panel-title {
+  font-size: 2.2rem;
+  color: var(--text-primary);
+}
+
+/* Profile Quest 01 Card */
+.profile-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.avatar-frame {
+  position: relative;
+  width: 280px; height: 280px;
+  margin: 0 auto;
+  padding: 8px;
+  background: var(--gradient-main);
+  border-radius: var(--radius-md);
+  box-shadow: var(--glow-cyan);
+}
+
+.avatar-frame img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  border-radius: calc(var(--radius-md) - 4px);
+}
+
+.profile-card-body {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  padding: 2.5rem;
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(12px);
+  position: relative;
+}
+
+.profile-card-body::after {
+  content: "QUEST 01: COMPLETED";
+  position: absolute;
+  top: 1rem; right: 1.5rem;
+  font-family: var(--font-hud);
+  font-size: 0.75rem;
+  color: var(--neon-green);
+  border: 1px solid var(--neon-green);
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-sm);
+}
+
+/* ==========================================================================
+   SKILL TREE SECTION
+   ========================================================================== */
+.skill-tree-container {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  position: relative;
+}
+
+.skill-categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+.skill-category-box {
+  background: rgba(5, 7, 12, 0.7);
+  border: 1px solid rgba(0, 229, 255, 0.2);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+}
+
+.category-title {
+  font-size: 1.1rem;
+  color: var(--neon-cyan);
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid rgba(0, 229, 255, 0.15);
+  padding-bottom: 0.5rem;
+}
+
+.node-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.skill-node {
+  padding: 0.5rem 1rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.skill-node:hover {
+  background: rgba(0, 229, 255, 0.15);
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
+  transform: translateY(-2px);
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.3);
+}
+
+/* ==========================================================================
+   QUEST BOARD (PROJECTS)
+   ========================================================================== */
+.quest-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 2rem;
+}
+
+.quest-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+}
+
+.quest-card:hover {
+  border-color: var(--neon-cyan);
+  transform: translateY(-5px);
+  box-shadow: var(--glow-cyan);
+}
+
+.quest-card-header {
+  position: relative;
+  height: 190px;
+}
+
+.quest-card-header img {
+  width: 100%; height: 100%; object-fit: cover;
+}
+
+.quest-difficulty {
+  position: absolute;
+  bottom: 0.75rem; right: 0.75rem;
+  background: rgba(0, 0, 0, 0.8);
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  color: var(--neon-gold);
+  border: 1px solid rgba(255, 183, 3, 0.4);
+}
+
+.quest-card-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.quest-tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.tech-tag {
+  font-size: 0.75rem;
+  padding: 0.2rem 0.6rem;
+  background: rgba(0, 229, 255, 0.08);
+  border: 1px solid rgba(0, 229, 255, 0.2);
+  border-radius: var(--radius-sm);
+  color: var(--neon-cyan);
+}
+
+.quest-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: auto;
+}
+
+.btn-quest {
+  flex: 1;
+  padding: 0.6rem;
+  text-align: center;
+  font-family: var(--font-hud);
+  font-size: 0.8rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background: rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-quest:hover {
+  background: var(--neon-cyan);
+  color: #000;
+  border-color: var(--neon-cyan);
+}
+
+/* ==========================================================================
+   NOVA AI & INTERACTIVE TERMINAL
+   ========================================================================== */
+.ai-terminal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.nova-chat-box {
+  background: var(--bg-card);
+  border: 1px solid var(--neon-purple);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  height: 420px;
+  box-shadow: var(--glow-purple);
+}
+
+.chat-messages {
+  flex-grow: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-right: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.msg-bubble {
+  max-width: 85%;
+  padding: 0.8rem 1.2rem;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+}
+
+.msg-nova {
+  background: rgba(176, 38, 255, 0.15);
+  border: 1px solid rgba(176, 38, 255, 0.3);
+  align-self: flex-start;
+  color: var(--text-primary);
+}
+
+.msg-user {
+  background: rgba(0, 229, 255, 0.15);
+  border: 1px solid rgba(0, 229, 255, 0.3);
+  align-self: flex-end;
+  color: var(--neon-cyan);
+}
+
+.chat-quick-prompts {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.prompt-chip {
+  font-size: 0.75rem;
+  padding: 0.3rem 0.7rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.prompt-chip:hover {
+  border-color: var(--neon-purple);
+  color: var(--neon-purple);
+}
+
+/* Terminal Component */
+.terminal-window {
+  background: #020408;
+  border: 1px solid var(--neon-green);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  font-family: 'Fira Code', monospace;
+  height: 420px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 0 20px rgba(0, 255, 102, 0.2);
+}
+
+.terminal-output {
+  flex-grow: 1;
+  overflow-y: auto;
+  font-size: 0.85rem;
+  color: var(--neon-green);
+  margin-bottom: 1rem;
+}
+
+.terminal-input-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--neon-green);
+}
+
+.terminal-input-row input {
+  background: transparent;
+  border: none;
+  color: var(--neon-green);
+  font-family: inherit;
+  font-size: 0.9rem;
+  flex-grow: 1;
+  outline: none;
+}
+
+/* ==========================================================================
+   CERTIFICATION SLOTS (LOCKED) & COMMUNICATION HUB
+   ========================================================================== */
+.cert-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.locked-cert-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px dashed var(--text-muted);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  text-align: center;
+  color: var(--text-muted);
+  transition: var(--transition);
+}
+
+.locked-cert-card:hover {
+  border-color: var(--neon-gold);
+  color: var(--neon-gold);
+}
+
+.comm-hub-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+}
+
+.signal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.signal-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+.signal-icon {
+  font-size: 1.5rem;
+  color: var(--neon-cyan);
+}
+
+/* Modal Popup */
+.modal-backdrop {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(2, 4, 8, 0.85);
+  backdrop-filter: blur(12px);
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: var(--transition);
+}
+
+.modal-backdrop.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal-box {
+  background: var(--bg-secondary);
+  border: 1px solid var(--neon-cyan);
+  box-shadow: var(--glow-cyan);
+  border-radius: var(--radius-lg);
+  max-width: 650px;
+  width: 90%;
+  padding: 2.5rem;
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem; right: 1rem;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* Responsive Media Queries */
+@media (max-width: 992px) {
+  .profile-grid, .ai-terminal-grid, .comm-hub-grid {
+    grid-template-columns: 1fr;
+  }
+}

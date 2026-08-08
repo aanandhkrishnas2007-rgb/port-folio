@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anandh Krishna S | AI & Data Analytics Portfolio</title>
+  <meta name="description" content="Interactive AI-themed portfolio of Anandh Krishna S, a BCA student interested in Artificial Intelligence, Machine Learning, Data Analytics, and software development.">
+  <meta name="author" content="Anandh Krishna S">
+
+  <!-- Open Graph Meta -->
+  <meta property="og:title" content="Anandh Krishna S | AI Developer Quest Portfolio">
+  <meta property="og:description" content="Enter the interactive AI digital world of Anandh Krishna S. Explore skills, projects, and quests.">
+  <meta property="og:image" content="assets/profile.jpeg">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts: Orbitron & Fira Code & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Remix Icons CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       BOOTUP LANDING SCREEN
+       ========================================================================== -->
+  <div id="boot-screen">
+    <div class="boot-logo">ANANDH KRISHNA S</div>
+    <div class="boot-tagline">BCA STUDENT | AI & DATA ANALYTICS ENTHUSIAST</div>
+    <button class="init-btn" id="init-ai-btn">[ INITIALIZE AI ]</button>
+    <div class="boot-terminal-log" id="boot-log">
+      <div>> System initialized. Awaiting user authorization...</div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       TOP PLAYER HUD & NAVIGATION
+       ========================================================================== -->
+  <header class="hud-header">
+    <div class="container">
+      <div class="hud-top-bar">
+        <div class="player-info">
+          <div class="player-name-tag">
+            <span class="status-dot"></span>
+            <span>ANANDH.EXE</span>
+            <span style="font-size: 0.75rem; color: var(--neon-green); margin-left: 0.5rem;">[ SYSTEM ONLINE ]</span>
+          </div>
+
+          <div class="xp-container">
+            <span style="color: var(--neon-cyan); font-weight: 700;">LEVEL 03</span>
+            <div class="xp-bar-bg" title="AI EXP: 70%">
+              <div class="xp-bar-fill"></div>
+            </div>
+            <span style="color: var(--text-muted);">EXP 70%</span>
+          </div>
+        </div>
+
+        <div class="hud-controls">
+          <button class="sound-toggle-btn" id="sound-toggle-btn">🔇 SOUND: OFF</button>
+        </div>
+      </div>
+
+      <nav class="game-nav-tabs">
+        <button class="game-tab-btn active" data-target="profile-quest"><i class="ri-user-4-line"></i> Profile</button>
+        <button class="game-tab-btn" data-target="skill-tree"><i class="ri-git-branch-line"></i> Skill Tree</button>
+        <button class="game-tab-btn" data-target="quest-board"><i class="ri-sword-line"></i> Quests</button>
+        <button class="game-tab-btn" data-target="missions"><i class="ri-flag-line"></i> Missions</button>
+        <button class="game-tab-btn" data-target="ai-terminal"><i class="ri-terminal-window-line"></i> AI Lab & OS</button>
+        <button class="game-tab-btn" data-target="achievements"><i class="ri-trophy-line"></i> Achievements</button>
+        <button class="game-tab-btn" data-target="comm-hub"><i class="ri-radar-line"></i> Comm Hub</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==========================================================================
+         1. PROFILE QUEST: WHO AM I?
+         ========================================================================== -->
+    <section id="profile-quest">
+      <div class="panel-header">
+        <div class="panel-tag">QUEST 01</div>
+        <h2 class="panel-title">WHO AM <span class="gradient-text">I?</span></h2>
+      </div>
+
+      <div class="profile-grid">
+        <div class="avatar-frame">
+          <img src="assets/profile.jpeg" alt="Anandh Krishna S Profile Avatar">
+        </div>
+
+        <div class="profile-card-body">
+          <h1 style="font-size: 2.2rem; margin-bottom: 0.5rem;" class="gradient-text">Anandh Krishna S</h1>
+          <h3 style="color: var(--neon-cyan); margin-bottom: 0.5rem; font-size: 1.1rem;">
+            Bachelor of Computer Applications (BCA) — 3rd Year
+          </h3>
+          <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+            <i class="ri-building-line" style="color: var(--neon-purple);"></i> Nilgiri College of Arts and Science, Thaloor
+          </p>
+
+          <p style="color: var(--text-primary); font-size: 1rem; margin-bottom: 1.5rem; line-height: 1.7;">
+            "I'm a BCA student passionate about Artificial Intelligence, Machine Learning, Data Analytics, Python, and software development. I enjoy building practical projects and continuously exploring new technologies."
+          </p>
+
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <div class="tech-tag" style="font-size: 0.85rem;"><i class="ri-cpu-line"></i> AI Explorer</div>
+            <div class="tech-tag" style="font-size: 0.85rem;"><i class="ri-bar-chart-2-line"></i> Data Analyst</div>
+            <div class="tech-tag" style="font-size: 0.85rem;"><i class="ri-code-s-slash-line"></i> Python Developer</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         2. SKILL TREE
+         ========================================================================== -->
+    <section id="skill-tree">
+      <div class="panel-header">
+        <div class="panel-tag">ABILITY MATRIX</div>
+        <h2 class="panel-title">SKILL <span class="gradient-text">TREE</span></h2>
+      </div>
+
+      <div class="skill-tree-container">
+        <div class="skill-categories-grid">
+
+          <div class="skill-category-box">
+            <h3 class="category-title"><i class="ri-code-line"></i> Programming</h3>
+            <div class="node-list">
+              <span class="skill-node">Python</span>
+              <span class="skill-node">Java</span>
+              <span class="skill-node">SQL</span>
+              <span class="skill-node">C</span>
+              <span class="skill-node">c++</span>
+            
+            </div>
+          </div>
+
+          <div class="skill-category-box">
+            <h3 class="category-title"><i class="ri-bar-chart-box-line"></i> Data Analytics</h3>
+            <div class="node-list">
+              <span class="skill-node">Pandas</span>
+              <span class="skill-node">NumPy</span>
+              <span class="skill-node">Matplotlib</span>
+              <span class="skill-node">Seaborn</span>
+              <span class="skill-node">Power BI</span>
+            </div>
+          </div>
+
+          <div class="skill-category-box">
+            <h3 class="category-title"><i class="ri-brain-line"></i> Machine Learning</h3>
+            <div class="node-list">
+              <span class="skill-node">Scikit-learn</span>
+              <span class="skill-node">Logistic Regression</span>
+              <span class="skill-node">Decision Tree</span>
+              <span class="skill-node">Random Forest</span>
+              <span class="skill-node">KNN</span>
+              <span class="skill-node">Model Evaluation</span>
+              <span class="skill-node">K-Fold Cross Validation</span>
+            </div>
+          </div>
+
+          <div class="skill-category-box">
+            <h3 class="category-title"><i class="ri-global-line"></i> Web Technologies</h3>
+            <div class="node-list">
+              <span class="skill-node">HTML</span>
+              <span class="skill-node">CSS</span>
+              <span class="skill-node">JavaScript</span>
+              <span class="skill-node">Flask</span>
+            </div>
+          </div>
+
+          <div class="skill-category-box">
+            <h3 class="category-title"><i class="ri-database-2-line"></i> Database Systems</h3>
+            <div class="node-list">
+              <span class="skill-node">MySQL</span>
+              <span class="skill-node">SQLite</span>
+            </div>
+          </div>
+
+          <div class="skill-category-box">
+            <h3 class="category-title"><i class="ri-tools-line"></i> Tools & Environment</h3>
+            <div class="node-list">
+              <span class="skill-node">VS Code</span>
+              <span class="skill-node">Git</span>
+              <span class="skill-node">GitHub</span>
+              <span class="skill-node">Jupyter Notebook</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         3. QUEST BOARD (PROJECTS)
+         ========================================================================== -->
+    <section id="quest-board">
+      <div class="panel-header">
+        <div class="panel-tag">PROJECT MISSION LOG</div>
+        <h2 class="panel-title">QUEST <span class="gradient-text">BOARD</span></h2>
+      </div>
+
+      <div class="quest-grid">
+
+        <!-- Quest 01 -->
+        <div class="quest-card">
+          <div class="quest-card-header">
+            <img src="assets/projects/project1.jpg" alt="Career Prediction AI Project">
+            <div class="quest-difficulty">DIFFICULTY: ★★★☆☆</div>
+          </div>
+          <div class="quest-card-body">
+            <span style="font-size: 0.75rem; color: var(--neon-green); font-family: var(--font-hud);">STATUS: COMPLETED</span>
+            <h3 style="font-size: 1.25rem; margin: 0.5rem 0;">CAREER PREDICTION AI</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); flex-grow: 1;">
+              A machine-learning-based project that predicts suitable career options based on input academic data and skill vectors.
+            </p>
+            <div class="quest-tech-tags">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">Pandas</span>
+              <span class="tech-tag">Scikit-learn</span>
+              <span class="tech-tag">Random Forest</span>
+              <span class="tech-tag">K-Fold</span>
+            </div>
+            <div class="quest-actions">
+              <button class="btn-quest open-quest-btn" data-quest="career-prediction">[ VIEW QUEST ]</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quest 02 -->
+        <div class="quest-card">
+          <div class="quest-card-header">
+            <img src="assets/projects/project2.jpg" alt="CATCH Campus Lost and Found AI Portal">
+            <div class="quest-difficulty">DIFFICULTY: ★★★★☆</div>
+          </div>
+          <div class="quest-card-body">
+            <span style="font-size: 0.75rem; color: var(--neon-green); font-family: var(--font-hud);">STATUS: MAIN QUEST</span>
+            <h3 style="font-size: 1.25rem; margin: 0.5rem 0;">CATCH — CAMPUS LOST & FOUND AI</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); flex-grow: 1;">
+              Campus lost-and-found web platform featuring OpenCV AI visual matching, lost/found reporting, owner verification, and notifications.
+            </p>
+            <div class="quest-tech-tags">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">Flask</span>
+              <span class="tech-tag">OpenCV</span>
+              <span class="tech-tag">MySQL</span>
+              <span class="tech-tag">HTML/CSS/JS</span>
+            </div>
+            <div class="quest-actions">
+              <button class="btn-quest open-quest-btn" data-quest="catch-ai">[ VIEW QUEST ]</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quest 03 -->
+        <div class="quest-card">
+          <div class="quest-card-header">
+            <img src="assets/projects/project3.jpg" alt="USB Key Scanner Security Utility">
+            <div class="quest-difficulty">DIFFICULTY: ★★★☆☆</div>
+          </div>
+          <div class="quest-card-body">
+            <span style="font-size: 0.75rem; color: var(--neon-green); font-family: var(--font-hud);">STATUS: CYBER MISSION</span>
+            <h3 style="font-size: 1.25rem; margin: 0.5rem 0;">USB KEY SCANNER</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); flex-grow: 1;">
+              Security-focused Python application scanning removable USB drives for suspicious files using SHA-256 hashes and ClamAV integration.
+            </p>
+            <div class="quest-tech-tags">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">Windows API</span>
+              <span class="tech-tag">ClamAV</span>
+              <span class="tech-tag">SHA-256</span>
+              <span class="tech-tag">SQLite</span>
+            </div>
+            <div class="quest-actions">
+              <button class="btn-quest open-quest-btn" data-quest="usb-scanner">[ VIEW QUEST ]</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         4. MISSIONS (EXPERIENCE & EDUCATION)
+         ========================================================================== -->
+    <section id="missions">
+      <div class="panel-header">
+        <div class="panel-tag">ACADEMIC & INDUSTRY LOG</div>
+        <h2 class="panel-title">COMPLETED <span class="gradient-text">MISSIONS</span></h2>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+        <div class="skill-category-box">
+          <div style="font-size: 0.75rem; color: var(--neon-cyan); font-family: var(--font-hud); margin-bottom: 0.5rem;">MISSION — EXPERIENCE</div>
+          <h3 style="font-size: 1.4rem; color: var(--text-primary); margin-bottom: 0.25rem;">DATA ANALYTICS INTERN</h3>
+          <h4 style="color: var(--neon-purple); font-size: 1rem; margin-bottom: 1rem;">Acadeno Technologies</h4>
+          <p style="font-size: 0.9rem; color: var(--text-secondary);">
+            "Gained practical exposure to data analytics, Python, data analysis, visualization, datasets, and basic machine learning concepts."
+          </p>
+        </div>
+
+        <div class="skill-category-box">
+          <div style="font-size: 0.75rem; color: var(--neon-purple); font-family: var(--font-hud); margin-bottom: 0.5rem;">MISSION — EDUCATION</div>
+          <h3 style="font-size: 1.4rem; color: var(--text-primary); margin-bottom: 0.25rem;">BACHELOR OF COMPUTER APPLICATIONS (BCA)</h3>
+          <h4 style="color: var(--neon-cyan); font-size: 1rem; margin-bottom: 1rem;">Nilgiri College of Arts and Science, Thaloor</h4>
+          <p style="font-size: 0.9rem; color: var(--text-secondary);">
+            Currently in 3rd Year focusing on Artificial Intelligence, Data Analytics, Python programming, and Software Development fundamentals.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         5. AI LAB & TERMINAL (NOVA CHAT & ANANDH_OS)
+         ========================================================================== -->
+    <section id="ai-terminal">
+      <div class="panel-header">
+        <div class="panel-tag">INTELLIGENCE SUITE</div>
+        <h2 class="panel-title">NOVA AI & <span class="gradient-text">TERMINAL</span></h2>
+      </div>
+
+      <div class="ai-terminal-grid">
+        <!-- NOVA Chat Box -->
+        <div class="nova-chat-box">
+          <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(176,38,255,0.3); padding-bottom: 0.75rem; margin-bottom: 1rem;">
+            <span style="font-family: var(--font-hud); color: var(--neon-purple); display: flex; align-items: center; gap: 0.5rem;">
+              <i class="ri-robot-line"></i> NOVA AI ASSISTANT
+            </span>
+            <span style="font-size: 0.75rem; color: var(--neon-green);">ONLINE</span>
+          </div>
+
+          <div class="chat-messages" id="chat-messages">
+            <div class="msg-bubble msg-nova">
+              Hello Explorer! I'm NOVA, Anandh's portfolio AI guide. Where would you like to go or what would you like to know?
+            </div>
+          </div>
+
+          <div class="chat-quick-prompts">
+            <span class="prompt-chip" data-key="who">Who is Anandh?</span>
+            <span class="prompt-chip" data-key="study">What does he study?</span>
+            <span class="prompt-chip" data-key="skills">What are his skills?</span>
+            <span class="prompt-chip" data-key="projects">What projects has he built?</span>
+            <span class="prompt-chip" data-key="catch">What is CATCH?</span>
+            <span class="prompt-chip" data-key="internship">What is his internship?</span>
+            <span class="prompt-chip" data-key="contact">How can I contact him?</span>
+          </div>
+        </div>
+
+        <!-- Terminal OS Shell -->
+        <div class="terminal-window">
+          <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(0,255,102,0.3); padding-bottom: 0.5rem; margin-bottom: 0.75rem;">
+            <span>ANANDH_OS v1.0</span>
+            <span style="font-size: 0.75rem; opacity: 0.7;">Type 'help'</span>
+          </div>
+
+          <div class="terminal-output" id="terminal-output">
+            <div>ANANDH_OS v1.0 [Kernel 3.1.0]</div>
+            <div>Type 'help' to display available system commands.</div>
+          </div>
+
+          <div class="terminal-input-row">
+            <span>></span>
+            <input type="text" id="terminal-input" placeholder="Type command here..." autocomplete="off">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         6. ACHIEVEMENTS & CERTIFICATIONS (SLOTS)
+         ========================================================================== -->
+    <section id="achievements">
+      <div class="panel-header">
+        <div class="panel-tag">ACHIEVEMENTS</div>
+        <h2 class="panel-title">CERTIFICATION <span class="gradient-text">SLOTS</span></h2>
+      </div>
+
+      <div class="cert-slot-grid">
+        <div class="locked-cert-card">
+          <i class="ri-lock-line" style="font-size: 2rem; margin-bottom: 0.5rem; display: block;"></i>
+          <div style="font-family: var(--font-hud); font-size: 0.9rem;">[ CERTIFICATION SLOT 01 ]</div>
+          <img src="assets/certificates/Screenshot 2026-08-08 214510.png"  >
+          <div style="font-size: 0.75rem; margin-top: 0.5rem;">STATUS: LOCKED / EDITABLE</div>
+        </div>
+
+        <div class="locked-cert-card">
+          <i class="ri-lock-line" style="font-size: 2rem; margin-bottom: 0.5rem; display: block;"></i>
+          <div style="font-family: var(--font-hud); font-size: 0.9rem;">[ CERTIFICATION SLOT 02 ]</div>
+          <img src="assets/certificates/Screenshot 2026-08-08 214527.png"  >
+          <div style="font-size: 0.75rem; margin-top: 0.5rem;">STATUS: LOCKED / EDITABLE</div>
+        </div>
+
+        <div class="locked-cert-card">
+          <i class="ri-lock-line" style="font-size: 2rem; margin-bottom: 0.5rem; display: block;"></i>
+          <div style="font-family: var(--font-hud); font-size: 0.9rem;">[ CERTIFICATION SLOT 03 ]</div>
+          <img src="assets/certificates/Screenshot 2026-08-08 214606.png"  >
+          <div style="font-size: 0.75rem; margin-top: 0.5rem;">STATUS: LOCKED / EDITABLE</div>
+        </div>
+
+        <div class="locked-cert-card">
+          <i class="ri-lock-line" style="font-size: 2rem; margin-bottom: 0.5rem; display: block;"></i>
+          <div style="font-family: var(--font-hud); font-size: 0.9rem;">[ CERTIFICATION SLOT 04 ]</div>
+          <img src="assets/certificates/Screenshot 2026-08-08 214644.png"  >
+          <div style="font-size: 0.75rem; margin-top: 0.5rem;">STATUS: LOCKED / EDITABLE</div>
+        </div>
+        <div class="locked-cert-card">
+          <i class="ri-lock-line" style="font-size: 2rem; margin-bottom: 0.5rem; display: block;"></i>
+          <div style="font-family: var(--font-hud); font-size: 0.9rem;">[ CERTIFICATION SLOT 05 ]</div>
+          
+          <div style="font-size: 0.75rem; margin-top: 0.5rem;">STATUS: LOCKED / EDITABLE</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         7. COMMUNICATION HUB & RESUME
+         ========================================================================== -->
+    <section id="comm-hub">
+      <div class="panel-header">
+        <div class="panel-tag">TRANSMISSION LINK</div>
+        <h2 class="panel-title">COMMUNICATION <span class="gradient-text">HUB</span></h2>
+      </div>
+
+      <div class="comm-hub-grid">
+        <div class="signal-list">
+          <div class="signal-item">
+            <div class="signal-icon"><i class="ri-mail-send-line"></i></div>
+            <div>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">EMAIL ENDPOINT</div>
+              <div style="font-weight: 600;"><a href="mailto:[YOUR EMAIL]">[anandhkrishnas2007@gmail.com]</a></div>
+            </div>
+          </div>
+
+          <div class="signal-item">
+            <div class="signal-icon"><i class="ri-linkedin-fill"></i></div>
+            <div>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">LINKEDIN LINK</div>
+              <div style="font-weight: 600;"><a href="https://www.linkedin.com/in/anandh-krishna-91b932319/"  target="_blank">[Anandh krishna S]</a></div>
+            </div>
+          </div>
+
+          <div class="signal-item">
+            <div class="signal-icon"><i class="ri-github-line"></i></div>
+            <div>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">GITHUB LINK</div>
+              <div style="font-weight: 600;"><a href="https://github.com/aanandhkrishnas2007-rgb" target="_blank">[Anandh Krishna S]</a></div>
+            </div>
+          </div>
+
+          <div class="signal-item">
+            <div class="signal-icon"><i class="ri-phone-line"></i></div>
+            <div>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">PHONE CONTACT</div>
+              <div style="font-weight: 600;">[+91 7695845187]</div>
+            </div>
+          </div>
+
+          <!-- RESUME ITEM ACQUIRED -->
+          <div style="background: rgba(0,229,255,0.06); border: 1px solid var(--neon-cyan); padding: 1.5rem; border-radius: var(--radius-md); text-align: center; margin-top: 1rem;">
+            <div style="font-family: var(--font-hud); color: var(--neon-cyan); margin-bottom: 0.5rem;">
+              <i class="ri-file-pdf-2-line"></i> ITEM ACQUIRED
+            </div>
+            <h4 style="margin-bottom: 1rem;">ANANDH KRISHNA S — RESUME</h4>
+            <a href="assets/resume.pdf" download="Anandh_Krishna_S_Resume.pdf" class="init-btn" style="display: inline-block; padding: 0.8rem 1.8rem; font-size: 0.9rem;">
+              [ DOWNLOAD RESUME ]
+            </a>
+          </div>
+        </div>
+
+        <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 2rem;">
+          <h3 style="font-family: var(--font-hud); margin-bottom: 1.5rem; color: var(--neon-cyan);">TRANSMIT SIGNAL MESSAGE</h3>
+          <form onsubmit="event.preventDefault(); alert('Signal transmitted successfully!'); this.reset();">
+            <div style="margin-bottom: 1rem;">
+              <label style="font-size: 0.8rem; display: block; margin-bottom: 0.3rem;">Sender Name</label>
+              <input type="text" style="width: 100%; padding: 0.8rem; background: rgba(0,0,0,0.5); border: 1px solid var(--border-color); color: #fff; border-radius: 4px;" required>
+            </div>
+            <div style="margin-bottom: 1rem;">
+              <label style="font-size: 0.8rem; display: block; margin-bottom: 0.3rem;">Sender Email</label>
+              <input type="email" style="width: 100%; padding: 0.8rem; background: rgba(0,0,0,0.5); border: 1px solid var(--border-color); color: #fff; border-radius: 4px;" required>
+            </div>
+            <div style="margin-bottom: 1.5rem;">
+              <label style="font-size: 0.8rem; display: block; margin-bottom: 0.3rem;">Message</label>
+              <textarea style="width: 100%; height: 110px; padding: 0.8rem; background: rgba(0,0,0,0.5); border: 1px solid var(--border-color); color: #fff; border-radius: 4px;" required></textarea>
+            </div>
+            <button type="submit" class="init-btn" style="width: 100%; padding: 0.9rem;">[ SEND SIGNAL ]</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Popup -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal-box" id="modal-box"></div>
+  </div>
+
+  <footer style="text-align: center; padding: 2rem 0; border-top: 1px solid var(--border-color); margin-top: 4rem; color: var(--text-muted); font-size: 0.85rem;">
+    &copy; 2026 Anandh Krishna S — AI Developer Quest. GitHub Pages Compatible.
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
